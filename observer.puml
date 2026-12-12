@@ -1,0 +1,28 @@
+@startuml
+%%writefile observer.puml
+@startuml
+title Observer: оповещение об обнаружении дефекта (Вариант 11)
+
+interface DefectListener {
+  +onDefectDetected(sectionName, defectType)
+}
+
+class TrackSection {
+  -name : String
+  -listeners : List<DefectListener>
+  +addListener(listener)
+  +removeListener(listener)
+  +defectDetected(defectType)
+}
+
+class TrackLog
+class RepairCrew
+class Dispatcher
+class ASUSystem
+
+TrackSection o--> DefectListener : оповещает
+DefectListener <|.. TrackLog
+DefectListener <|.. RepairCrew
+DefectListener <|.. Dispatcher
+DefectListener <|.. ASUSystem
+@enduml

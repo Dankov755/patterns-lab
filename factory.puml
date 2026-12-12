@@ -1,0 +1,38 @@
+%%writefile factory.puml
+@startuml
+title Factory Method: создание дефекта рельса (Вариант 11)
+
+interface RailDefect {
+  +description() : String
+  +severity() : String
+}
+
+abstract class DefectCreator {
+  +createDefect() : RailDefect
+}
+
+class TransverseCrack
+class LongitudinalCrack
+class WornRail
+class SquatDefect
+
+class TransverseCrackCreator
+class LongitudinalCrackCreator
+class WornRailCreator
+class SquatDefectCreator
+
+DefectCreator <|-- TransverseCrackCreator
+DefectCreator <|-- LongitudinalCrackCreator
+DefectCreator <|-- WornRailCreator
+DefectCreator <|-- SquatDefectCreator
+
+RailDefect <|.. TransverseCrack
+RailDefect <|.. LongitudinalCrack
+RailDefect <|.. WornRail
+RailDefect <|.. SquatDefect
+
+TransverseCrackCreator ..> TransverseCrack : создает
+LongitudinalCrackCreator ..> LongitudinalCrack : создает
+WornRailCreator ..> WornRail : создает
+SquatDefectCreator ..> SquatDefect : создает
+@enduml
